@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FocusFlow | Dashboard</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+<!-- =======================
+SIDEBAR
+======================= -->
+
+<aside class="sidebar">
+
+<div class="logo">
+
+<img src="images/logo.png.png" alt="FocusFlow Logo">
+
+<h2>FocusFlow</h2>
+
+</div>
+
+<ul class="menu">
+
+<li class="active" id="navDashboard">
+<i class="fa-solid fa-house"></i>
+<span>Dashboard</span>
+</li>
+
+<li id="navTasks">
+<i class="fa-solid fa-list-check"></i>
+<span>Tasks</span>
+</li>
+
+<li id="navFocus">
+<i class="fa-solid fa-clock"></i>
+<span>Pomodoro</span>
+</li>
+
+<li id="navHabits">
+<i class="fa-solid fa-bullseye"></i>
+<span>Goals</span>
+</li>
+
+<li>
+<i class="fa-solid fa-chart-line"></i>
+<span>Analytics</span>
+</li>
+
+<li>
+<i class="fa-solid fa-gear"></i>
+<span>Settings</span>
+</li>
+
+</ul>
+
+<div class="logout" id="logoutBtn">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+<span>Logout</span>
+
+</div>
+
+</aside>
+
+<!-- =======================
+MAIN CONTENT
+======================= -->
+
+<main class="main">
+
+<!-- Top Navbar -->
+
+<header class="topbar">
+
+<div>
+
+<h1>Good Morning 👋</h1>
+
+<p>Stay focused and make today productive.</p>
+
+</div>
+
+<div class="profile">
+
+    <button id="themeToggle" class="theme-btn">
+        <i class="fa-solid fa-moon"></i>
+    </button>
+
+    <i class="fa-regular fa-bell"></i>
+
+    <img src="images/profile.jpg" alt="Profile">
+
+</div>
+
+
+</header>
+<!-- =======================
+WELCOME BANNER
+======================= -->
+
+<section class="welcome-banner">
+
+    <div class="welcome-text">
+
+        <h2>Welcome Back, Joe 👋</h2>
+
+        <p>
+            Let's make today productive. Complete your goals and keep your focus strong.
+        </p>
+
+    </div>
+
+    <button class="new-task-btn">
+        <i class="fa-solid fa-plus"></i>
+        New Task
+    </button>
+
+</section>
+
+<!-- =======================
+STATISTICS
+======================= -->
+
+<section class="stats" id="dashboard">
+
+    <div class="stat-card">
+        <div>
+            <p>Today's Tasks</p>
+            <h2 id="totalTasks">0</h2>
+        </div>
+        <i class="fa-solid fa-list-check"></i>
+    </div>
+
+    <div class="stat-card">
+        <div>
+            <p>Focus Time</p>
+            <h2 id="focusTime">25m</h2>
+        </div>
+        <i class="fa-solid fa-clock"></i>
+    </div>
+
+    <div class="stat-card">
+        <div>
+            <p>Goals Completed</p>
+            <h2 id="completedTasks">0</h2>
+        </div>
+        <i class="fa-solid fa-bullseye"></i>
+    </div>
+
+    <div class="stat-card">
+        <div>
+            <p>Current Streak</p>
+            <h2 id="streak">1 Day</h2>
+        </div>
+        <i class="fa-solid fa-fire"></i>
+    </div>
+
+</section>
+
+
+<!-- =====================
+MAIN GRID START
+======================= -->
+
+<section class="dashboard-grid">
+    <!-- =======================
+TASK MANAGER
+======================= -->
+
+<div class="card tasks-card" id="tasks">
+
+    <div class="card-header">
+
+        <h3>Today's Tasks</h3>
+
+        <button class="add-btn" id="addTaskBtn">
+            <i class="fa-solid fa-plus"></i>
+        </button>
+
+    </div> 
+
+    <div class="task-input">
+
+        <input
+            type="text"
+            id="taskInput"
+            placeholder="Enter a new task...">
+
+    </div>
+
+    <ul class="task-list" id="taskList">
+
+    </ul>
+
+</div>
+
+<!-- =======================
+POMODORO TIMER
+======================= -->
+
+<div class="card timer-card" id="focus">
+
+    <h3>Focus Timer</h3>
+
+    <div class="timer-circle">
+
+        <h1 id="timer">
+            25:00
+        </h1>
+
+    </div>
+
+    <div class="timer-buttons">
+
+        <button id="startBtn">
+
+            <i class="fa-solid fa-play"></i>
+
+            Start
+
+        </button>
+
+        <button id="pauseBtn">
+
+            <i class="fa-solid fa-pause"></i>
+
+            Pause
+
+        </button>
+
+        <button id="resetBtn">
+
+            <i class="fa-solid fa-rotate-right"></i>
+
+            Reset
+
+        </button>
+
+    </div>
+
+</div>
+</section>
+<!-- =======================
+GOALS & ANALYTICS
+======================= -->
+
+<section class="bottom-grid">
+
+    <!-- Daily Goals -->
+
+    <div class="card habits-card" id="habits">
+
+    <div class="card-header">
+
+        <h3>Habit Tracker</h3>
+
+        <button id="addHabitBtn" class="add-btn">
+            <i class="fa-solid fa-plus"></i>
+        </button>
+
+    </div>
+
+    <div class="habit-input">
+
+        <input
+            type="text"
+            id="habitInput"
+            placeholder="Add a new habit...">
+
+    </div>
+
+    <ul id="habitList" class="habit-list">
+
+    </ul>
+
+    <div class="habit-progress">
+
+        <div class="progress-info">
+
+            <span>Progress</span>
+
+            <span id="habitPercent">0%</span>
+
+        </div>
+
+        <div class="progress-bar">
+
+            <div id="habitFill" class="progress-fill"></div>
+
+        </div>
+
+    </div>
+
+        <ul class="goal-list">
+
+            <li>
+                <input type="checkbox" checked>
+                <span>Drink 3L Water</span>
+            </li>
+
+            <li>
+                <input type="checkbox">
+                <span>Finish Dashboard UI</span>
+            </li>
+
+            <li>
+                <input type="checkbox">
+                <span>Read 20 Pages</span>
+            </li>
+
+            <li>
+                <input type="checkbox" checked>
+                <span>Morning Workout</span>
+            </li>
+
+        </ul>
+
+    </div>
+
+    <!-- Productivity -->
+
+    <div class="card analytics-card" id="productivity">
+
+    <div class="card-header">
+        <h3>Productivity Analytics</h3>
+    </div>
+    <div class="analytics-score">
+
+    <h1 id="productivityScore">0%</h1>
+
+    <p id="productivityText">
+        Let's Get Started 🚀
+    </p>
+
+</div>
+
+    <div class="analytics-item">
+        <span>Weekly Focus</span>
+        <div class="progress-bar">
+            <div id="focusBar" class="progress-fill" style="width:70%"></div>
+        </div>
+    </div>
+
+    <div class="analytics-item">
+        <span>Tasks Completed</span>
+        <div class="progress-bar">
+            <div id="taskBar" class="progress-fill" style="width:55%"></div>
+        </div>
+    </div>
+
+    <div class="analytics-item">
+        <span>Habit Success</span>
+        <div class="progress-bar">
+            <div id="habitBar" class="progress-fill" style="width:82%"></div>
+        </div>
+    </div>
+
+</div>
+
+</section>
+<section class="quick-actions">
+
+    <h3>Quick Actions</h3>
+
+    <div class="quick-grid">
+
+        <button id="quickTask" class="quick-btn">
+            <i class="fa-solid fa-plus"></i>
+            New Task
+        </button>
+
+        <button id="quickTimer" class="quick-btn">
+            <i class="fa-solid fa-play"></i>
+            Start Focus
+        </button>
+
+        <button id="quickHabit" class="quick-btn">
+            <i class="fa-solid fa-check"></i>
+            Add Habit
+        </button>
+
+        <button id="quickAnalytics" class="quick-btn">
+            <i class="fa-solid fa-chart-line"></i>
+            Analytics
+        </button>
+
+    </div>
+
+</section>
+<!-- =======================
+DAILY PLANNER
+======================= -->
+
+<section class="planner-section">
+
+    <div class="card planner-card">
+
+        <div class="card-header">
+
+            <h3>📅 Daily Planner</h3>
+
+        </div>
+
+        <div class="planner-date">
+
+            <input type="date" id="plannerDate">
+
+        </div>
+
+        <div class="planner-input">
+
+            <input
+                type="text"
+                id="plannerInput"
+                placeholder="Add your schedule...">
+
+            <button id="addPlannerBtn" class="add-btn">
+                <i class="fa-solid fa-plus"></i>
+            </button>
+
+        </div>
+
+        <ul id="plannerList" class="planner-list">
+
+        </ul>
+
+    </div>
+
+</section>
+<!-- =======================
+ACHIEVEMENTS
+======================= -->
+
+<section class="achievement-section">
+
+    <div class="card achievement-card">
+
+        <div class="card-header">
+            <h3>🏆 Achievements</h3>
+        </div>
+
+        <ul class="achievement-list">
+
+            <li id="achievementTask">
+                🔒 First Task Completed
+            </li>
+
+            <li id="achievementHabit">
+                🔒 Habit Master
+            </li>
+
+            <li id="achievementFocus">
+                🔒 Focus Champion
+            </li>
+
+            <li id="achievementProductivity">
+                🔒 Productivity Pro
+            </li>
+
+        </ul>
+
+    </div>
+
+</section>
+<!-- Footer -->
+
+<footer class="dashboard-footer">
+
+    <p>© 2026 FocusFlow. Stay Focused. Stay Productive.</p>
+
+</footer>
+
+</main>
+
+</div>
+<div id="toast" class="toast"></div>
+
+
+<script src="js/js/dashboard.js"></script>
+</body>
+</html>
