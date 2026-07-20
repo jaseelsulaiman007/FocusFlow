@@ -62,14 +62,17 @@ loginForm.addEventListener("submit", function (e) {
 // ===============================
 // GUEST LOGIN
 // ===============================
+const guestBtn = document.getElementById("guestBtn");
 
-guestBtn.addEventListener("click", () => {
+console.log(guestBtn);
 
-    localStorage.setItem("focusflowUser", "Guest");
-
-    alert("Guest button clicked");
-
-});
+if (guestBtn) {
+    guestBtn.addEventListener("click", function () {
+        alert("Guest button clicked");
+        localStorage.setItem("focusflowUser", "Guest");
+        window.location.href = "dashboard.html";
+    });
+}
 
 // ===============================
 // GOOGLE LOGIN

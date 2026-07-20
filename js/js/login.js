@@ -7,7 +7,7 @@ const loginForm = document.getElementById("loginForm");
 const password = document.getElementById("password");
 const togglePassword = document.getElementById("togglePassword");
 
-const guestBtn = document.querySelector(".guest-btn");
+const guestBtn = document.getElementById("guestBtn");
 const googleBtn = document.querySelector(".google-btn");
 
 // ===============================
